@@ -1,0 +1,24 @@
+// Figure 3.2: The Two-Tiered AI Strategy for Dynamic Enrichment
+digraph TwoTieredAIStrategy {
+	bgcolor=transparent fontcolor="#34495e" fontname="Helvetica, Arial, sans-serif" fontsize=16 label="Figure 3.2: The Two-Tiered AI Strategy for Dynamic Enrichment" rankdir=TB
+	node [fontname="Helvetica, Arial, sans-serif" fontsize=11 margin="0.4,0.2" shape=box style="rounded,filled"]
+	input [label="Extracted Term from OCR
+\"E300\"" color="#bdc3c7" fillcolor="#ecf0f1"]
+	subgraph cluster_tier1 {
+		color="#2ecc71" fillcolor="#eafaf1" fontname="Helvetica, Arial, sans-serif" fontsize=12 label="Tier 1: Semantic Normalization" style="rounded,filled"
+		canonicalizer [label="Canonicalizer AI
+(Fast & Cost-Effective: GPT-3.5-Turbo)" fillcolor="#ffffff" shape=Mrecord]
+	}
+	canonical_name [label="Canonical Name
+\"Ascorbic Acid\"" color="#3498db" fillcolor="#d6eaf8" shape=ellipse]
+	subgraph cluster_tier2 {
+		color="#f39c12" fillcolor="#fef5e7" fontname="Helvetica, Arial, sans-serif" fontsize=12 label="Tier 2: Deep Knowledge Generation" style="rounded,filled"
+		researcher [label="Research AI
+(Powerful & Analytical: GPT-4-Turbo)" fillcolor="#ffffff" shape=Mrecord]
+	}
+	output_profile [label=<<B>Generated JSON Profile</B><BR/><I>name</I>: Ascorbic Acid<BR/><I>risk</I>: 1<BR/><I>description</I>: Also known as Vitamin C...<BR/><I>benefits</I>: ['Antioxidant...', '...']<BR/><I>disadvantages</I>: ['...']<BR/><I>aliases</I>: ['E300', 'Vitamin C', '...']> align=left color="#e74c3c" fillcolor="#fdedec" fontname="Courier New, monospace" fontsize=10 shape=record]
+	input -> canonicalizer [label="  Prompt: \"What is the standard English name?\""]
+	canonicalizer -> canonical_name [label="  Output: Plain Text"]
+	canonical_name -> researcher [label="  Prompt: \"Analyze this food ingredient...\""]
+	researcher -> output_profile [label="  Output: Structured JSON"]
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient Database Viewer</title>
+    <link rel="stylesheet" href="db_style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <h1>Food Ingredient Database</h1>
+            <div id="ingredient-count-badge">
+                Total Ingredients: <span id="total-count">--</span>
+            </div>
+        </div>
+        
+        <p>A simple viewer for the <code>database.json</code> file. This table is generated live from your data.</p>
+        
+        <table class="ingredient-table">
+            <thead>
+                <tr>
+                    <th>Ingredient Name</th>
+                    <!-- THIS IS THE NEW COLUMN HEADER -->
+                    <th>Aliases</th>
+                    <th>Benefits</th>
+                    <th>Considerations</th>
+                </tr>
+            </thead>
+            <tbody id="ingredient-table-body">
+                <!-- Rows will be inserted here by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="db_script.js"></script>
+</body>
+</html>

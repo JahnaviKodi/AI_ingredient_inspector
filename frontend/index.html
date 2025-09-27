@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Food Ingredient Inspector</title>
+    
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- UPLOAD VIEW -->
+        <div id="upload-view">
+            <header class="app-header">
+                <span class="ai-badge"><i class="fas fa-bolt"></i> AI-Powered Analysis</span>
+                
+                <div class="title-container">
+                    <img src="../logo.png" alt="Logo" class="header-logo">
+                    <h1>AI Food Ingredient Inspector</h1>
+                </div>
+
+                <p class="subtitle">Upload a photo of any food label and get instant, detailed analysis of every ingredient with health risk assessments.</p>
+            </header>
+            <div id="drop-zone">
+                <div class="drop-zone-prompt">
+                    <i class="fas fa-upload drop-zone-icon"></i>
+                    <p class="drop-zone-title">Upload Food Label</p>
+                    <p class="drop-zone-text">Drag and drop an image or click to browse</p>
+                    <div class="upload-buttons">
+                        <label for="image-input" class="upload-btn choose-file-btn">
+                            <i class="fas fa-file-image"></i> Choose File
+                        </label>
+                    </div>
+                    <p class="file-support-text">Supports JPG, PNG, WebP up to 10MB</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOADING VIEW -->
+        <div id="loading-view" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing Ingredients...</p>
+        </div>
+
+        <!-- RESULTS VIEW -->
+        <div id="results-view" style="display: none;">
+            <header class="app-header results-header">
+                <span class="ai-badge"><i class="fas fa-check-circle"></i> Analysis Complete</span>
+                <h1>Ingredient Analysis</h1>
+                <button type="button" id="reset-button" class="reset-btn-top">Analyze Another</button>
+            </header>
+            <div id="image-preview-container">
+                <img id="image-preview" src="#" alt="Uploaded Food Label">
+            </div>
+            
+            <!-- ### MODIFIED SECTION: Removed the Gluten Content stat box ### -->
+            <div class="results-summary">
+                <div class="summary-stat">
+                    <span id="total-ingredients-stat" class="stat-value">--</span>
+                    <span class="stat-label">Total Ingredients</span>
+                </div>
+                <div class="summary-stat">
+                    <span id="high-risk-stat" class="stat-value risk-3-text">--</span>
+                    <span class="stat-label">High Risk</span>
+                </div>
+                <div class="summary-stat">
+                    <span id="medium-risk-stat" class="stat-value risk-2-text">--</span>
+                    <span class="stat-label">Medium Risk</span>
+                </div>
+                <div class="summary-stat">
+                    <span id="low-risk-stat" class="stat-value risk-1-text">--</span>
+                    <span class="stat-label">Low Risk</span>
+                </div>
+                <div class="summary-stat">
+                    <div id="dietary-type-stat" class="stat-value-icon">--</div>
+                    <span class="stat-label">Dietary Type</span>
+                </div>
+                <div class="summary-stat">
+                    <div id="sugar-summary-stat" class="stat-value-compound">--</div>
+                    <span class="stat-label">Sugar Note</span>
+                </div>
+            </div>
+
+            <div id="error-container" class="error-message" style="display: none;"></div>
+            <div id="legend-container">
+                <div class="legend-item"><span class="legend-color-box risk-3"></span>High Risk</div>
+                <div class="legend-item"><span class="legend-color-box risk-2"></span>Medium Risk</div>
+                <div class="legend-item"><span class="legend-color-box risk-1"></span>Low Risk</div>
+            </div>
+            <div id="ingredient-buttons-container"></div>
+            <div id="details-view-container"></div>
+        </div>
+        <input type="file" id="image-input" accept="image/*" style="display:none;">
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
